@@ -25,7 +25,7 @@ CREATE TABLE purchases (
     purchase_id INT AUTO_INCREMENT PRIMARY KEY
     ,customer_id INT
     ,purchase_date DATE
-    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+    ,FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
 
 -- Dummy data insertion: 3 records (customers).
@@ -69,7 +69,7 @@ CREATE TABLE sales (
     sale_id INT AUTO_INCREMENT PRIMARY KEY
     ,dish_id INT
     ,sale_amount DECIMAL(10,2)
-    FOREIGN KEY (dish_id) REFERENCES products(dish_id)
+    ,FOREIGN KEY (dish_id) REFERENCES products(dish_id)
 );
 
 -- Dummy data insertion: 5 records (products).
@@ -123,7 +123,7 @@ CREATE TABLE user_session (
     session_id INT AUTO_INCREMENT PRIMARY KEY
     ,user_id INT NOT NULL
     ,start_time DATETIME NOT NULL
-    end_time DATETIME NOT NULL
+    ,end_time DATETIME NOT NULL
 );
 
 -- Dummy data insertion: 15 records (user sessions).
